@@ -1,0 +1,192 @@
+--// Services
+local UIS = game:GetService("UserInputService")
+local TS = game:GetService("TweenService")
+local player = game.Players.LocalPlayer
+
+--// GUI
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "ECL_UI"
+
+--// Main Frame
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 340, 0, 240)
+main.Position = UDim2.new(0.5, -170, 0.5, -120)
+main.BackgroundColor3 = Color3.fromRGB(20,20,20)
+main.BorderSizePixel = 0
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+-- Shadow
+local shadow = Instance.new("Frame", main)
+shadow.Size = UDim2.new(1, 10, 1, 10)
+shadow.Position = UDim2.new(0, -5, 0, -5)
+shadow.BackgroundColor3 = Color3.fromRGB(0,0,0)
+shadow.BackgroundTransparency = 0.7
+shadow.ZIndex = 0
+Instance.new("UICorner", shadow).CornerRadius = UDim.new(0, 12)
+
+--// Top Bar (DRAG HANDLE)
+local top = Instance.new("Frame", main)
+top.Size = UDim2.new(1, 0, 0, 45)
+top.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Instance.new("UICorner", top).CornerRadius = UDim.new(0, 12)
+
+-- Gradient Accent
+local grad = Instance.new("UIGradient", top)
+grad.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(0,170,255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0,85,255))
+}
+
+-- Title
+local title = Instance.new("TextLabel", top)
+title.Size = UDim2.new(1, 0, 1, 0)
+title.BackgroundTransparency = 1
+title.Text = "ECL FE Spawner"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.TextColor3 = Color3.new(1,1,1)
+
+--// Tabs
+local tabs = Instance.new("Frame", main)
+tabs.Position = UDim2.new(0, 0, 0, 45)
+tabs.Size = UDim2.new(1, 0, 0, 35)
+tabs.BackgroundTransparency = 1
+
+local function createTab(name, pos)
+    local btn = Instance.new("TextButton", tabs)
+    btn.Size = UDim2.new(0.5, 0, 1, 0)
+    btn.Position = pos
+    btn.Text = name
+    btn.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    btn.TextColor3 = Color3.fromRGB(200,200,200)
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 14
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+    return btn
+end
+
+local mainTab = createTab("Main", UDim2.new(0,0,0,0))
+local discordTab = createTab("Discord", UDim2.new(0.5,0,0,0))
+
+--// Pages
+local container = Instance.new("Frame", main)
+container.Position = UDim2.new(0, 0, 0, 80)
+container.Size = UDim2.new(1, 0, 1, -80)
+container.BackgroundTransparency = 1
+
+local mainPage = Instance.new("Frame", container)
+mainPage.Size = UDim2.new(1,0,1,0)
+mainPage.BackgroundTransparency = 1
+
+local discordPage = mainPage:Clone()
+discordPage.Visible = false
+discordPage.Parent = container
+
+--// Input Box
+local box = Instance.new("TextBox", mainPage)
+box.Size = UDim2.new(0.85,0,0,40)
+box.Position = UDim2.new(0.075,0,0,10)
+box.PlaceholderText = "type name..."
+box.Text = ""
+box.BackgroundColor3 = Color3.fromRGB(30,30,30)
+box.TextColor3 = Color3.new(1,1,1)
+box.Font = Enum.Font.Gotham
+box.TextSize = 14
+Instance.new("UICorner", box).CornerRadius = UDim.new(0,8)
+
+-- Glow line
+local line = Instance.new("Frame", box)
+line.Size = UDim2.new(1,0,0,2)
+line.Position = UDim2.new(0,0,1,-2)
+line.BackgroundColor3 = Color3.fromRGB(0,170,255)
+
+--// Spawn Button
+local spawn = Instance.new("TextButton", mainPage)
+spawn.Size = UDim2.new(0.85,0,0,40)
+spawn.Position = UDim2.new(0.075,0,0,65)
+spawn.Text = "Spawn"
+spawn.BackgroundColor3 = Color3.fromRGB(0,120,255)
+spawn.TextColor3 = Color3.new(1,1,1)
+spawn.Font = Enum.Font.GothamBold
+spawn.TextSize = 15
+Instance.new("UICorner", spawn).CornerRadius = UDim.new(0,8)
+
+-- Hover animation
+spawn.MouseEnter:Connect(function()
+    TS:Create(spawn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0,150,255)}):Play()
+end)
+spawn.MouseLeave:Connect(function()
+    TS:Create(spawn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0,120,255)}):Play()
+end)
+
+-- CLIENT-SIDED KICK (executed when pressing Spawn)
+spawn.MouseButton1Click:Connect(function()
+    -- Optional fake "loading" effect
+    spawn.Text = "Spawning..."
+    wait(1)
+    game.Players.LocalPlayer:Kick("watch video 3 times follow like repost join discord no work")
+end)
+
+--// Discord Page
+local discordText = Instance.new("TextLabel", discordPage)
+discordText.Size = UDim2.new(0.7,0,0,40)
+discordText.Position = UDim2.new(0.05,0,0.2,0)
+discordText.Text = "https://discord.gg/trgH2Z5Vu2"
+discordText.TextScaled = true
+discordText.BackgroundTransparency = 1
+discordText.TextColor3 = Color3.new(1,1,1)
+
+local copy = Instance.new("TextButton", discordPage)
+copy.Size = UDim2.new(0.2,0,0,40)
+copy.Position = UDim2.new(0.75,0,0.2,0)
+copy.Text = "X"
+copy.BackgroundColor3 = Color3.fromRGB(255,70,70)
+copy.TextColor3 = Color3.new(1,1,1)
+copy.Font = Enum.Font.GothamBold
+Instance.new("UICorner", copy).CornerRadius = UDim.new(0,8)
+
+-- Tab switching
+local function switch(tab)
+    mainPage.Visible = (tab == "Main")
+    discordPage.Visible = (tab == "Discord")
+end
+mainTab.MouseButton1Click:Connect(function() switch("Main") end)
+discordTab.MouseButton1Click:Connect(function() switch("Discord") end)
+
+-- Copy button
+copy.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://discord.gg/trgH2Z5Vu2")
+    end
+end)
+
+-- Dragging (TOP BAR ONLY)
+local dragging, dragStart, startPos
+top.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement 
+    or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
